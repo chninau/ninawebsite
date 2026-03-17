@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fdf6f0;
+    color: #3d2c2c;
+    overflow-x: hidden;
+  }
+
+  :root {
+    --pink: #f5c6d0;
+    --pink-dark: #d6849a;
+    --pink-deep: #b05070;
+    --lilac: #e2d4f0;
+    --lilac-dark: #9b7fc4;
+    --mint: #c8ead8;
+    --mint-dark: #5a9e7a;
+    --peach: #fde8c8;
+    --peach-dark: #d4874a;
+    --cream: #fdf6f0;
+    --text: #3d2c2c;
+    --text-muted: #8a6a6a;
+    --card-bg: rgba(255,255,255,0.7);
+  }
+
+  /* Decorative background blobs */
+  .blob-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .blob-bg circle, .blob-bg ellipse { opacity: 0.18; }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem;
+  }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--pink);
+    margin-bottom: 3rem;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--pink-deep);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; text-decoration: none; color: var(--text-muted);
+    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink-deep); }
+
+  /* HERO */
+  .hero {
+    display: flex; align-items: center; gap: 3rem;
+    margin-bottom: 4rem; flex-wrap: wrap;
+  }
+  .hero-avatar {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--lilac) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; flex-shrink: 0;
+    border: 4px solid white;
+    box-shadow: 0 8px 32px rgba(210, 130, 154, 0.25);
+    position: relative;
+  }
+  .hero-avatar::after {
+    content: ''; position: absolute;
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 1.5px dashed var(--pink-dark); opacity: 0.5;
+    animation: spin 18s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-text { flex: 1; min-width: 220px; }
+  .hero-greeting {
+    font-size: 0.85rem; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--pink-deep); margin-bottom: 0.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; line-height: 1.15; color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .hero-name em { color: var(--pink-deep); font-style: italic; }
+  .hero-bio {
+    font-size: 1.05rem; color: var(--text-muted); line-height: 1.75;
+    max-width: 480px; margin-bottom: 1.25rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.78rem; font-weight: 500; padding: 0.3rem 0.75rem;
+    border-radius: 999px; letter-spacing: 0.03em;
+  }
+  .tag-pink { background: var(--pink); color: var(--pink-deep); }
+  .tag-lilac { background: var(--lilac); color: var(--lilac-dark); }
+  .tag-mint { background: var(--mint); color: var(--mint-dark); }
+  .tag-peach { background: var(--peach); color: var(--peach-dark); }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 400; color: var(--text);
+    white-space: nowrap;
+  }
+  .section-pip { width: 6px; height: 6px; border-radius: 50%; background: var(--pink-dark); flex-shrink: 0; }
+  .section-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--pink), transparent);
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 4rem; }
+  .about-card {
+    background: var(--card-bg); backdrop-filter: blur(8px);
+    border: 1px solid rgba(245, 198, 208, 0.5);
+    border-radius: 18px; padding: 1.25rem;
+  }
+  .about-card-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .about-card h3 {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--pink-deep); margin-bottom: 0.4rem; font-weight: 600;
+  }
+  .about-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem; margin-bottom: 4rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(245, 198, 208, 0.5);
+    border-radius: 20px; padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(210,130,154,0.2);
+  }
+  .project-emoji { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--text);
+  }
+  .project-card p {
+    font-size: 0.88rem; color: var(--text-muted);
+    line-height: 1.6; margin-bottom: 0.9rem;
+  }
+  .project-card-footer {
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .project-link {
+    font-size: 0.78rem; font-weight: 600; color: var(--pink-deep);
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .project-link::after { content: ' →'; }
+
+  /* SKILLS */
+  .skills-section { margin-bottom: 4rem; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    font-size: 0.85rem; font-weight: 500; padding: 0.45rem 1rem;
+    border-radius: 999px; border: 1px solid;
+    transition: transform 0.15s;
+  }
+  .skill-pill:hover { transform: scale(1.06); }
+  .sp-pink { background: var(--pink); color: var(--pink-deep); border-color: var(--pink-dark); }
+  .sp-lilac { background: var(--lilac); color: var(--lilac-dark); border-color: #c4a7e0; }
+  .sp-mint { background: var(--mint); color: var(--mint-dark); border-color: #8dcfac; }
+  .sp-peach { background: var(--peach); color: var(--peach-dark); border-color: #f0b07a; }
+
+  /* INTERESTS */
+  .interests-section { margin-bottom: 4rem; }
+  .interests-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .interest-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(245, 198, 208, 0.5);
+    border-radius: 16px; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    transition: transform 0.15s;
+  }
+  .interest-card:hover { transform: translateY(-3px); }
+  .interest-icon { font-size: 1.5rem; }
+  .interest-card p { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .interest-card span { font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 1px; }
+
+  /* LINKS */
+  .links-section { margin-bottom: 4rem; }
+  .links-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+  }
+  .link-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(245, 198, 208, 0.5);
+    border-radius: 16px; padding: 1.1rem 1.25rem;
+    text-decoration: none; display: flex; align-items: center; gap: 0.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(210,130,154,0.2);
+  }
+  .link-icon {
+    font-size: 1.3rem; width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .link-text strong { font-size: 0.9rem; color: var(--text); display: block; }
+  .link-text small { font-size: 0.78rem; color: var(--text-muted); }
+  .li-pink { background: var(--pink); }
+  .li-lilac { background: var(--lilac); }
+  .li-mint { background: var(--mint); }
+  .li-peach { background: var(--peach); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--pink); padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.82rem; color: var(--text-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { gap: 1.5rem; }
+    .hero-name { font-size: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<svg class="blob-bg" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="900" cy="100" r="280" fill="#f5c6d0"/>
+  <ellipse cx="100" cy="400" rx="200" ry="260" fill="#e2d4f0"/>
+  <circle cx="600" cy="800" r="200" fill="#c8ead8"/>
+  <ellipse cx="1100" cy="600" rx="160" ry="200" fill="#fde8c8"/>
+</svg>
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">★ your name</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#interests">interests</a></li>
+      <li><a href="#links">contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-avatar">🌸</div>
+    <div class="hero-text">
+      <p class="hero-greeting">✦ hello there</p>
+      <h1 class="hero-name">I'm <em>Your Name</em>,<br>a creative developer</h1>
+      <p class="hero-bio">I build things for the web and beyond — with a love for thoughtful design, playful details, and a good cup of tea ☕</p>
+      <div class="hero-tags">
+        <span class="tag tag-pink">✦ open to work</span>
+        <span class="tag tag-lilac">based in ✦ earth</span>
+        <span class="tag tag-mint">she / her</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-pip"></span>
+      <h2>about me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🌷</div>
+        <h3>who i am</h3>
+        <p>A developer & designer who cares deeply about craft. I love building things that feel just as good as they look.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">✨</div>
+        <h3>what i do</h3>
+        <p>Front-end dev, UI design, and occasional creative projects that blur the line between code and art.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎨</div>
+        <h3>background</h3>
+        <p>Studied design & CS. Have a soft spot for illustration, typography, and color theory gone a little wild.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🌿</div>
+        <h3>currently</h3>
+        <p>Working on a few passion projects, drinking too much matcha, and learning to play guitar (slowly).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-pip"></span>
+      <h2>projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-emoji">🌙</span>
+        <h3>Dreamboard</h3>
+        <p>A mood board app for capturing visual inspiration. Built with React and a sprinkle of magic.</p>
+        <div class="project-card-footer">
+          <div class="hero-tags">
+            <span class="tag tag-pink">React</span>
+            <span class="tag tag-lilac">Figma</span>
+          </div>
+          <a href="#" class="project-link">View</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-emoji">🌸</span>
+        <h3>Petal Journal</h3>
+        <p>A minimal journaling app with soft UI and daily prompts to help you slow down.</p>
+        <div class="project-card-footer">
+          <div class="hero-tags">
+            <span class="tag tag-mint">Vue</span>
+            <span class="tag tag-peach">CSS</span>
+          </div>
+          <a href="#" class="project-link">View</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-emoji">🍵</span>
+        <h3>Tea Timer</h3>
+        <p>A delightful little timer app for brewing tea properly. Surprisingly complex inside.</p>
+        <div class="project-card-footer">
+          <div class="hero-tags">
+            <span class="tag tag-mint">JS</span>
+            <span class="tag tag-pink">PWA</span>
+          </div>
+          <a href="#" class="project-link">View</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-emoji">🎨</span>
+        <h3>Palette Studio</h3>
+        <p>Generate harmonious color palettes from images or moods. For designers who dream in color.</p>
+        <div class="project-card-footer">
+          <div class="hero-tags">
+            <span class="tag tag-lilac">Next.js</span>
+            <span class="tag tag-peach">API</span>
+          </div>
+          <a href="#" class="project-link">View</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills-section">
+    <div class="section-header">
+      <span class="section-pip"></span>
+      <h2>skills & stack</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <span class="skill-pill sp-pink">HTML & CSS</span>
+      <span class="skill-pill sp-lilac">JavaScript</span>
+      <span class="skill-pill sp-mint">React</span>
+      <span class="skill-pill sp-peach">Vue.js</span>
+      <span class="skill-pill sp-pink">Figma</span>
+      <span class="skill-pill sp-lilac">TypeScript</span>
+      <span class="skill-pill sp-mint">Node.js</span>
+      <span class="skill-pill sp-peach">Tailwind</span>
+      <span class="skill-pill sp-pink">Illustration</span>
+      <span class="skill-pill sp-lilac">UI Design</span>
+      <span class="skill-pill sp-mint">Git</span>
+      <span class="skill-pill sp-peach">Motion Design</span>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests" class="interests-section">
+    <div class="section-header">
+      <span class="section-pip"></span>
+      <h2>interests</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="interests-row">
+      <div class="interest-card">
+        <span class="interest-icon">🖌️</span>
+        <div>
+          <p>Painting</p>
+          <span>watercolor & gouache</span>
+        </div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">📚</span>
+        <div>
+          <p>Reading</p>
+          <span>cozy fantasy novels</span>
+        </div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">🌿</span>
+        <div>
+          <p>Botanics</p>
+          <span>plant parent of many</span>
+        </div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">🎵</span>
+        <div>
+          <p>Music</p>
+          <span>indie, folk & dreampop</span>
+        </div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">☕</span>
+        <div>
+          <p>Café hopping</p>
+          <span>in search of perfect matcha</span>
+        </div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">🧶</span>
+        <div>
+          <p>Crafting</p>
+          <span>knitting & embroidery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINKS / CONTACT -->
+  <section id="links" class="links-section">
+    <div class="section-header">
+      <span class="section-pip"></span>
+      <h2>find me here</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="links-grid">
+      <a href="mailto:hello@yourname.com" class="link-card">
+        <div class="link-icon li-pink">💌</div>
+        <div class="link-text">
+          <strong>Email</strong>
+          <small>hello@yourname.com</small>
+        </div>
+      </a>
+      <a href="https://github.com/yourhandle" target="_blank" class="link-card">
+        <div class="link-icon li-lilac">🐙</div>
+        <div class="link-text">
+          <strong>GitHub</strong>
+          <small>@yourhandle</small>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/yourname" target="_blank" class="link-card">
+        <div class="link-icon li-mint">🔗</div>
+        <div class="link-text">
+          <strong>LinkedIn</strong>
+          <small>your name</small>
+        </div>
+      </a>
+      <a href="https://dribbble.com/yourhandle" target="_blank" class="link-card">
+        <div class="link-icon li-peach">🎨</div>
+        <div class="link-text">
+          <strong>Dribbble</strong>
+          <small>@yourhandle</small>
+        </div>
+      </a>
+      <a href="https://twitter.com/yourhandle" target="_blank" class="link-card">
+        <div class="link-icon li-pink">🐦</div>
+        <div class="link-text">
+          <strong>Twitter / X</strong>
+          <small>@yourhandle</small>
+        </div>
+      </a>
+      <a href="https://instagram.com/yourhandle" target="_blank" class="link-card">
+        <div class="link-icon li-lilac">📷</div>
+        <div class="link-text">
+          <strong>Instagram</strong>
+          <small>@yourhandle</small>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div>made with 🌸 & lots of tea</div>
+    <div>© 2026 Your Name · all rights reserved</div>
+  </footer>
+
+</div>
+</body>
+</html>
