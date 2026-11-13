@@ -1,0 +1,159 @@
+/* ==========================================================
+   COMIC BOOK THEME
+   Loaded last on every page so it overrides the base styles.
+   To go back to the original design: remove the
+   <link rel="stylesheet" href="comic.css"> line from each page.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+
+:root {
+  --ink: #141414;
+  --paper: #fff6e5;
+  --pop-red: #ef3b4d;
+  --pop-yellow: #ffd23f;
+  --pop-blue: #3a7bd5;
+  --pop-pink: #ff7eb6;
+  --pop-lilac: #b48cff;
+  --comic-shadow: 6px 6px 0 var(--ink);
+  --comic-shadow-sm: 3px 3px 0 var(--ink);
+}
+
+/* PAGE: printed paper with halftone dots */
+html { background: var(--paper); }
+body {
+  background-color: var(--paper) !important;
+  background-image:
+    radial-gradient(circle at 0 0, rgba(255,126,182,.55) 0, transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(58,123,213,.35) 0, transparent 40%),
+    radial-gradient(rgba(20,20,20,.13) 1.3px, transparent 1.5px) !important;
+  background-size: 100% 100%, 100% 100%, 12px 12px !important;
+  background-attachment: fixed !important;
+  color: var(--ink);
+}
+.blob-bg { display: none !important; }
+
+/* HEADINGS: punchy comic lettering */
+h1, h2, .hero-name, .page-hero-title, .section-header h2, .card h4, .group-head h3, .play-card h3, .grave-body h4 {
+  font-family: 'Bangers', 'Impact', sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: .04em !important;
+  line-height: 1.05 !important;
+  color: var(--ink) !important;
+}
+h1, .hero-name, .page-hero-title { text-shadow: 3px 3px 0 var(--pop-yellow), 6px 6px 0 var(--ink); }
+h2 { font-size: 2.6rem !important; }
+.card h4 { font-size: 1.9rem !important; }
+h1 em, h2 em, .hero-name em, .page-hero-title em, .section-header h2 em {
+  font-family: 'Bangers', 'Impact', sans-serif !important;
+  font-style: normal !important;
+  color: var(--pop-red) !important;
+  -webkit-text-stroke: 1px var(--ink);
+}
+.hero h1 .grad, .grad { background: none !important; -webkit-text-fill-color: var(--pop-red) !important; color: var(--pop-red) !important; -webkit-text-stroke: 1.5px var(--ink); }
+.hero-role { font-family: 'Comic Neue', 'DM Sans', sans-serif !important; font-weight: 700; text-shadow: none; }
+h3, h4 { font-family: 'Comic Neue', 'DM Sans', sans-serif !important; font-weight: 700 !important; }
+
+/* NAV: a thick inked strip */
+nav { background: #fff !important; border-bottom: 4px solid var(--ink) !important; box-shadow: 0 4px 0 var(--pop-yellow); }
+.nav-logo { font-family: 'Bangers', sans-serif !important; font-size: 1.6rem !important; letter-spacing: .05em; color: var(--pop-red) !important; -webkit-text-stroke: .6px var(--ink); }
+.nav-links a { font-family: 'Comic Neue', sans-serif !important; font-weight: 700 !important; color: var(--ink) !important; }
+.nav-links a:hover { color: var(--pop-red) !important; }
+.progress { height: 4px !important; background: var(--pop-red) !important; }
+
+/* PANELS: every card becomes a comic panel */
+.card, .phase, .stream, .start, .notice, .rule, .checks li, .collab div, .skill-card, .stat, .hm,
+.paper, .show-row, .decide div, .stack, .doc-callout, .a11y, .a11y-item, .research, .spot, .viewer,
+.play-card, .grave-card, .link-card, .ba-shot, .review-shot, .st-tile, .persona, .rw-card, .id-card, .demo, .hl-text,
+.hero-photo-frame, .hero-img img, .screen, .phone img, .hero-pics img, .bk-hero, .contact-field {
+  border: 3px solid var(--ink) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--comic-shadow) !important;
+}
+.card, .phase, .stream, .start, .notice, .rule, .collab div, .skill-card, .hm, .paper, .decide div, .stack, .research, .play-card, .grave-card, .link-card {
+  background: #fff !important;
+}
+.card:hover, .phase:hover, .stream:hover, .start:hover, .notice:hover, .skill-card:hover, .paper:hover, .play-card:hover, .grave-card:hover, .link-card:hover, .show-row:hover, .st-tile:hover {
+  transform: translate(-3px, -3px) rotate(-.4deg) !important;
+  box-shadow: 9px 9px 0 var(--ink) !important;
+}
+.proj-list .card:nth-child(odd) { transform: rotate(-.35deg); }
+.proj-list .card:nth-child(even) { transform: rotate(.35deg); }
+.card-media { border-right: 3px solid var(--ink); }
+.exp.flip .card-media { border-right: none; border-left: 3px solid var(--ink); }
+
+/* CAPTION BOXES: eyebrows and kickers */
+.eyebrow, .kicker, .page-hero-eyebrow, .hero-greeting, .label, .label-dark, .op-label span, .tagline, .show-text .kicker, .ht-label {
+  display: inline-block !important;
+  font-family: 'Comic Neue', sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  background: var(--pop-yellow) !important;
+  color: var(--ink) !important;
+  border: 2.5px solid var(--ink);
+  padding: .2rem .65rem !important;
+  box-shadow: var(--comic-shadow-sm);
+  transform: rotate(-1.5deg);
+}
+.eyebrow { display: inline-flex !important; gap: .5rem; align-items: center; }
+.eyebrow .num, .eyebrow .tag { color: var(--ink) !important; border: none !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
+.kicker { display: table !important; margin-top: 1rem !important; }
+.ht-label { width: auto !important; }
+
+/* BUTTONS: chunky with a POW on hover */
+.btn, .card-link, .project-link, .tab, .back-link {
+  font-family: 'Bangers', sans-serif !important;
+  font-size: 1.05rem !important;
+  letter-spacing: .06em !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  box-shadow: 4px 4px 0 var(--ink) !important;
+  position: relative;
+}
+.back-link { padding: .25rem .7rem !important; display: inline-block; }
+.btn-solid, .tab.active { background: var(--pop-red) !important; color: #fff !important; }
+.btn:hover, .card-link:hover, .project-link:hover, .tab:hover, .back-link:hover {
+  background: var(--pop-yellow) !important; color: var(--ink) !important;
+  transform: translate(-2px, -2px) !important; box-shadow: 6px 6px 0 var(--ink) !important;
+}
+.btn:hover::after, .card-link:hover::after {
+  content: 'POW!'; position: absolute; top: -18px; right: -14px;
+  font-family: 'Bangers', sans-serif; font-size: .85rem; color: var(--ink);
+  background: var(--pop-yellow); border: 2px solid var(--ink); padding: 1px 6px;
+  clip-path: polygon(50% 0, 62% 22%, 88% 8%, 80% 36%, 100% 50%, 80% 64%, 88% 92%, 62% 78%, 50% 100%, 38% 78%, 12% 92%, 20% 64%, 0 50%, 20% 36%, 12% 8%, 38% 22%);
+  width: 52px; height: 34px; display: grid; place-items: center; transform: rotate(10deg);
+}
+
+/* TAGS & PILLS: outlined stickers */
+.tag, .pill, .cat, .ht, .mtool, .tools span, .sticker, .badge-wip, .wip, .nda, .status {
+  border: 2px solid var(--ink) !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+  font-family: 'Comic Neue', sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+.sticker { background: var(--pop-yellow) !important; }
+
+/* SPEECH BUBBLE for the Smiski */
+.smiski-bubble {
+  font-family: 'Bangers', sans-serif !important; font-size: 1.15rem !important; letter-spacing: .05em;
+  background: #fff !important; color: var(--ink) !important;
+  border: 3px solid var(--ink) !important; border-radius: 50% !important; box-shadow: var(--comic-shadow-sm) !important;
+}
+
+/* SECTION DIVIDERS: inked rules */
+section.block { border-top: 4px solid var(--ink) !important; }
+.section-line { background: var(--ink) !important; height: 4px !important; }
+
+/* TEXT */
+body, p, li, .body, .lede, .desc, .hero-bio { font-family: 'Comic Neue', 'DM Sans', sans-serif; }
+.lede, .hero-bio, .body, .desc, p { color: #2b2b2b; }
+footer { border-top: 4px solid var(--ink) !important; font-family: 'Comic Neue', sans-serif; font-weight: 700; }
+
+@media (max-width: 820px) {
+  h2 { font-size: 2rem !important; }
+  .proj-list .card:nth-child(odd), .proj-list .card:nth-child(even) { transform: none; }
+  .card-media, .exp.flip .card-media { border-right: none; border-left: none; border-bottom: 3px solid var(--ink); }
+}
