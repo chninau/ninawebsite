@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nina Chau — Portfolio</title>
+<title>Nina Chau | Portfolio</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=6" />
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=6" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=6" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -434,8 +437,6 @@
   .contact-form { position: relative; }
   .smiski.smiski-contact { position: absolute; right: -62px; top: -96px; bottom: auto; width: 150px; height: 150px; margin: 0; z-index: 2; }
   @media (max-width: 760px) { .smiski.smiski-contact { width: 110px; height: 110px; top: -72px; right: -14px; } }
-  /* Playful head tilt toward the form */
-  .smiski.smiski-contact canvas { transform: rotate(14deg); transform-origin: 50% 70%; }
   /* CONTACT FORM: Futura for labels, fields and button */
   .contact-form, .contact-form label, .contact-form input, .contact-form textarea, .contact-form button, .contact-form small, .contact-form .contact-field span { font-family: 'Futura', 'Jost', 'DM Sans', sans-serif !important; }
   .contact-form label { font-weight: 500 !important; font-size: 1.05rem !important; letter-spacing: .05em; }
@@ -445,9 +446,134 @@
   .sparkles i { filter: none !important; }
   .blob { will-change: transform; }
   .grain { will-change: auto; transform: translateZ(0); }
+  /* PERFORMANCE: soft gradients instead of live blur (same look, far cheaper) */
+  .blob { filter: none !important; border-radius: 50%; }
+  .blob-1 { background: radial-gradient(closest-side, #f6ef9c 0%, #f6ef9ccc 30%, #f6ef9c55 60%, #f6ef9c00 100%) !important; transform-origin: center; scale: 1.5; }
+  .blob-2 { background: radial-gradient(closest-side, #ec5d8e 0%, #ec5d8ecc 30%, #ec5d8e55 60%, #ec5d8e00 100%) !important; transform-origin: center; scale: 1.5; }
+  .blob-3 { background: radial-gradient(closest-side, #c98ad4 0%, #c98ad4cc 30%, #c98ad455 60%, #c98ad400 100%) !important; transform-origin: center; scale: 1.5; }
+  .blob-4 { background: radial-gradient(closest-side, #f3ec95 0%, #f3ec95cc 30%, #f3ec9555 60%, #f3ec9500 100%) !important; transform-origin: center; scale: 1.5; }
+  .blob-5 { background: radial-gradient(closest-side, #f08cb3 0%, #f08cb3cc 30%, #f08cb355 60%, #f08cb300 100%) !important; transform-origin: center; scale: 1.5; }
+  .blob-6 { background: radial-gradient(closest-side, #a9d18e 0%, #a9d18ecc 30%, #a9d18e55 60%, #a9d18e00 100%) !important; transform-origin: center; scale: 1.5; }
+  .blob-7 { background: radial-gradient(closest-side, #8fb8ee 0%, #8fb8eecc 30%, #8fb8ee55 60%, #8fb8ee00 100%) !important; transform-origin: center; scale: 1.5; }
+  /* Lehigh card: gameplay preview that plays on hover */
+  .gap-preview { position: relative; overflow: hidden; }
+  .gap-preview video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+  .card:hover .gap-preview video { transform: scale(1.03); }
+  /* NAV: clear frosted glass, no color tint */
+  nav {
+    background: rgba(255, 255, 255, 0.38) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+    backdrop-filter: blur(14px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 8px 30px rgba(60, 30, 50, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  nav::before { background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%) !important; }
+  nav .nav-logo { color: #c84b77 !important; text-shadow: none !important; }
+  nav .nav-links a { color: #3b2a2e !important; text-shadow: none !important; }
+  nav .nav-links a:hover, nav .nav-links a.active { color: #c84b77 !important; }
+  nav .progress { background: #c84b77 !important; }
+  /* NAV AVATAR: Nina's illustrated face replaces the text logo */
+  nav .nav-logo { display: inline-flex !important; align-items: center; line-height: 0 !important; padding: 0 !important; }
+  .nav-avatar { height: 48px; width: auto; display: block; transform-origin: 50% 85%; transition: transform .35s var(--bounce, cubic-bezier(.34,1.56,.64,1)); }
+  nav .nav-logo:hover .nav-avatar { transform: rotate(-6deg) scale(1.06); }
+  .nav-avatar.wiggle { animation: avatarWiggle .55s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes avatarWiggle { 0% { transform: scale(1); } 30% { transform: rotate(-12deg) scale(1.15); } 60% { transform: rotate(9deg) scale(1.08); } 100% { transform: rotate(0) scale(1); } }
+  @media (max-width: 760px) { .nav-avatar { height: 40px; } }
+  /* CONTACT CAT: Nina's cat drawing lying on the bottom edge of the message box */
+  .contact-foot { align-items: flex-end !important; flex-wrap: nowrap !important; }
+  .contact-cat { width: 185px; height: auto; display: block; flex-shrink: 0; margin: 0 0 -1.75rem 0; pointer-events: none; user-select: none; }
+  .contact-send { flex: 1; display: flex; flex-direction: column; align-items: flex-end; gap: .7rem; text-align: right; padding-bottom: .2rem; }
+  .contact-send .contact-note { text-wrap: balance; margin: 0; }
+  .contact-send .btn { white-space: nowrap; }
+  @media (max-width: 760px) { .contact-cat { width: 125px; } .contact-send .contact-note { font-size: .78rem; } }
+  /* NAV AVATAR: larger */
+  .nav-avatar { height: 66px !important; }
+  nav .nav-inner { padding-top: .3rem !important; padding-bottom: .3rem !important; }
+  @media (max-width: 760px) { .nav-avatar { height: 52px !important; } }
+  /* NAV AVATAR: subtle, smooth motion */
+  .nav-avatar { transition: transform .45s ease !important; }
+  nav .nav-logo:hover .nav-avatar { transform: translateY(-2px) rotate(-3deg) !important; }
+  .nav-avatar.wiggle { animation: avatarNod .6s ease-in-out !important; }
+  @keyframes avatarNod { 0% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-4px) rotate(-4deg); } 100% { transform: translateY(0) rotate(0); } }
+  @media (prefers-reduced-motion: reduce) { .nav-avatar, .nav-avatar.wiggle { transition: none !important; animation: none !important; } }
+  /* CONTACT CAT: lower so it lies on the box's bottom edge, paws and tail over the line */
+  .contact-cat { position: relative; z-index: 3; margin-bottom: calc(-1.75rem - 38px) !important; }
+  @media (max-width: 760px) { .contact-cat { margin-bottom: calc(-1.75rem - 26px) !important; } }
+  /* NAV AVATAR: a touch more pronounced, still smooth */
+  nav .nav-logo:hover .nav-avatar { transform: translateY(-3px) rotate(-6deg) scale(1.05) !important; }
+  .nav-avatar.wiggle { animation: avatarNod2 .7s ease-in-out !important; }
+  @keyframes avatarNod2 { 0% { transform: translateY(0) rotate(0) scale(1); } 35% { transform: translateY(-7px) rotate(-8deg) scale(1.07); } 70% { transform: translateY(-1px) rotate(3deg) scale(1.02); } 100% { transform: translateY(0) rotate(0) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { nav .nav-logo:hover .nav-avatar, .nav-avatar.wiggle { transform: none !important; animation: none !important; } }
+  /* NAV AVATAR: snappier hover response */
+  .nav-avatar { transition: transform .2s ease-out !important; }
+  /* NAV AVATAR: larger, sitting on the bottom edge of the nav */
+  .nav-avatar { height: 72px !important; }
+  nav .nav-inner { padding-bottom: 0 !important; }
+  nav .nav-logo { align-self: flex-end !important; }
+  @media (max-width: 760px) { .nav-avatar { height: 56px !important; } }
+  /* NAV AVATAR: a little larger */
+  .nav-avatar { height: 80px !important; }
+  @media (max-width: 760px) { .nav-avatar { height: 60px !important; } }
+  /* SKILLS: 3 columns, Languages spans two */
+  .skills { grid-template-columns: repeat(3, 1fr) !important; }
+  .skill-card.sk-wide { grid-column: span 2; }
+  @media (max-width: 860px) { .skills { grid-template-columns: 1fr 1fr !important; } }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr !important; } .skill-card.sk-wide { grid-column: auto; } }
+  /* SKILLS: static, no hover movement */
+  .skill-card, .skill-card:hover { transform: none !important; border-color: var(--line) !important; transition: none !important; }
+  .skills .pill, .skills .pill:hover { transform: none !important; transition: none !important; cursor: default; }
+  /* COSMIC CREAMERY card: two stacked photos like Lehigh Gap Story */
+  .cc-card .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cc-card .card-media img:first-child { object-position: 70% center; }
+  .cc-card .card-media img:last-child { object-position: center 45%; }
+  /* COSMIC CREAMERY card: photos fill the side without stretching the card; text centered */
+  .cc-card .card-media { position: relative; display: block !important; min-height: 420px; }
+  .cc-card .card-media img { position: absolute; left: 0; width: 100%; height: calc(50% - 1px) !important; }
+  .cc-card .card-media img:first-child { top: 0; object-position: center 45%; }
+  .cc-card .card-media img:last-child { bottom: 0; object-position: center 30%; }
+  .cc-card .card-body { display: flex; flex-direction: column; justify-content: center; padding: 2rem 2rem 2rem 2.1rem; }
+  @media (max-width: 760px) { .cc-card .card-media { min-height: 380px; } .cc-card .card-body { padding: 1.5rem 1.4rem 1.6rem; } }
+  /* PROJECT CARDS: no growing, lifting or zooming on hover */
+  .card:hover { transform: none !important; }
+  .card:hover .card-media img, .card:hover .gap-preview video, .card:hover .tile { transform: none !important; }
+  .card:hover .hp-front, .card:hover .hp-back, .card:hover .hyp-desk { transform: none !important; }
+  /* KEYBOARD ACCESSIBILITY: skip link + clear focus rings */
+  .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100000; background: #fff; color: #b0336a; font-family: 'Futura', 'Jost', sans-serif; font-weight: 500; padding: .7rem 1.1rem; border-radius: 12px; border: 2px solid #b0336a; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .skip-link:focus { top: 16px; outline: none; }
+  main:focus { outline: none; }
+  a:focus-visible, button:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible, summary:focus-visible, video:focus-visible {
+    outline: 3px solid #b0336a !important; outline-offset: 3px; border-radius: 10px; }
+  a.card:focus-visible { outline-offset: 4px; border-radius: 24px; }
+  nav .nav-logo:focus-visible { outline-offset: -3px !important; border-radius: 14px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #b0336a !important; outline-offset: 1px; }
+  /* NAV AVATAR: phone spacing so the links don't touch the right edge */
+  @media (max-width: 430px) { .nav-avatar { height: 50px !important; } nav .nav-inner { padding-left: .9rem !important; padding-right: 1.1rem !important; } }
+  /* NAV AVATAR: keep the hover movement, drop the size increase */
+  nav .nav-logo:hover .nav-avatar { transform: translateY(-3px) rotate(-6deg) !important; }
+  .nav-avatar.wiggle { animation: avatarNod3 .7s ease-in-out !important; }
+  @keyframes avatarNod3 { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-7px) rotate(-8deg); } 70% { transform: translateY(-1px) rotate(3deg); } 100% { transform: translateY(0) rotate(0); } }
+  @media (prefers-reduced-motion: reduce) { nav .nav-logo:hover .nav-avatar, .nav-avatar.wiggle { transform: none !important; animation: none !important; } }
+  /* CONTACT CAT: standing cat hugging a star, feet on the bottom edge */
+  .contact-cat.contact-cat-star { width: 125px !important; margin-bottom: calc(-1.75rem + 2px) !important; margin-left: .2rem !important; }
+  @media (max-width: 760px) { .contact-cat.contact-cat-star { width: 95px !important; margin-bottom: calc(-1.75rem + 1px) !important; } }
+  /* ANIMATED CONTENT (ported from the React Bits AnimatedContent component):
+     each block slides up 100px and fades in, power3.out over 0.8s, once, when its top passes 90% of the screen */
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .ac { opacity: 0; transform: translateY(100px); }
+  .ac.ac-in { opacity: 1; transform: translateY(0); transition: opacity .8s cubic-bezier(.215,.61,.355,1), transform .8s cubic-bezier(.215,.61,.355,1); transition-delay: var(--ac-delay, 0s); }
+  .ac.ac-done { transform: none; transition: none; }
+  @media (prefers-reduced-motion: reduce) { .ac { opacity: 1 !important; transform: none !important; } }
+  /* ABOUT: no hover animation on the photo */
+  .about-photo, .about-photo:hover { transform: rotate(-2deg) !important; transition: none !important; }
+  /* Email card: plain text, not a link (address can still be selected and copied) */
+  .link-card-static { cursor: text; user-select: text; }
+  /* PROJECT CARDS: buttons sit at the bottom of each card */
+  #projects .exp > .card-body { display: flex; flex-direction: column; }
+  #projects .exp > .card-body > .card-links { margin-top: auto; padding-top: 1.2rem; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- Cursor-reactive background blobs -->
 <div class="blob-bg">
@@ -476,7 +602,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo"><img src="icons/nav-icon.png" alt="" class="nav-icon" /> Nina Chau</a>
+    <a href="#hero" class="nav-logo"><img src="img/nav-avatar.png" alt="Nina Chau, back to home" class="nav-avatar" /></a>
     <ul class="nav-links">
       <li><a href="#about">about</a></li>
       <li><a href="#projects">projects</a></li>
@@ -488,6 +614,7 @@
 </nav>
 
 <div class="page">
+<main id="main" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero" id="hero">
@@ -497,32 +624,31 @@
       <h1 class="hero-name" id="tw-name" style="visibility:hidden">I'm a <em>UX designer</em> with a cross‑disciplinary lens</h1>
       <p class="hero-bio">I design and build human-centered experiences, from UI/UX to games, with accessibility and real people in mind.</p>
       <div class="hero-ctas">
-        <a href="#projects" class="btn btn-solid">See my work ↓</a>
+        <a href="#projects" class="btn btn-solid">See my work</a>
         <a href="#contact" class="btn btn-ghost">Say hello</a>
       </div>
     </div>
     <div class="hero-photo">
       <div class="hero-photo-frame">
-        <img src="/img/FullSizeRender.jpg" alt="Photo of Nina Chau" />
+        <img src="/img/FullSizeRender.webp" alt="Photo of Nina Chau" />
       </div>
       <!-- Waving Smiski (3D model made in Blender) -->
       <div class="smiski" id="smiski" aria-label="3D Smiski waving hi" role="img">
       </div>
     </div>
   </section>
-  <a href="#about" class="scroll-cue">scroll<span>↓</span></a>
 
   <!-- ABOUT -->
   <section class="block reveal" id="about">
     <div class="section-header"><h2>About <em>me</em></h2><div class="section-line"></div></div>
     <div class="about">
       <div>
-        <div class="about-photo"><img src="/img/me.jpg" alt="Photo of Nina Chau" /></div>
+        <div class="about-photo"><img src="/img/me.webp" alt="Photo of Nina Chau" /></div>
       </div>
       <div>
         <h3>hey, I'm <em>Nina</em></h3>
-        <p>I'm in the Integrated Degree in Engineering, Arts &amp; Sciences (IDEAS) honors program at Lehigh University, where I concentrate in Computer Science and UX Design!</p>
-        <p>I love UI/UX design, game development R&amp;D, and software engineering. I'm passionate about keeping design human-centered, especially with the rise of AI, and I care a lot about accessible design and keeping diverse users in mind.</p>
+        <p>I'm in the Integrated Degree in Engineering, Arts &amp; Sciences (IDEAS) honors program at Lehigh University, where I study Computer Science and UX Design!</p>
+        <p>I love UI/UX design, game development, R&amp;D, and software engineering. I'm passionate about keeping design human-centered, especially with the rise of AI, and I care a lot about accessible design and keeping diverse users in mind.</p>
         <p>For me, AI is a tool for efficiency and productivity, not the one steering the wheel when I make design decisions.</p>
         <p>Currently working on a few passion projects. Always happy to chat :)</p>
       </div>
@@ -550,7 +676,7 @@
       </div>
       <!-- Screens peeking out of the corner -->
       <div class="card-media hyp-media" aria-hidden="true">
-        <div class="hyp-desk"><div class="hyp-bar"><i></i><i></i><i></i></div><img src="/img/hyphenova/desktop-matches.png" alt="" /></div>
+        <div class="hyp-desk"><div class="hyp-bar"><i></i><i></i><i></i></div><img src="/img/hyphenova/desktop-matches.webp" alt="" /></div>
         <div class="hyp-phone hp-back"><img src="/img/hyphenova/mobile-creator.png" alt="" /></div>
         <div class="hyp-phone hp-front"><img src="/img/hyphenova/mobile-matches.png" alt="" /></div>
       </div>
@@ -559,15 +685,16 @@
     <!-- FEATURED: Lehigh Gap Story -->
     <article class="card exp two-img">
       <div class="card-media">
-        <img src="/img/1gap.png" alt="Lehigh Gap Story website screenshot" />
-        <div style="overflow:hidden;"><img src="/img/1755628904110.jpg" alt="Nina presenting the Lehigh RiVR poster at a research expo" /></div>
+        <!-- Gameplay preview: plays while you hover the card -->
+        <div class="gap-preview"><video src="/img/lehigh/lehigh-gap-preview.mp4" poster="/img/lehigh/lehigh-gap-preview.jpg" muted loop playsinline preload="metadata" aria-label="Lehigh Gap Story gameplay: looking around a 360° photosphere of the Lehigh River"></video></div>
+        <img src="/img/1gap.webp" alt="Lehigh Gap Story website screenshot" />
       </div>
       <div class="card-body">
         <h4>Lehigh Research: Immersive Virtual Reality</h4>
         <ol class="role-steps">
           <li><span class="rs-title">Research &amp; Development Intern</span><span class="rs-date">Jan – Dec 2025</span></li>
         </ol>
-        <p class="desc">Developed and ported a desktop game into a fully immersive VR experience for Meta Quest — exploring the environmental history of the Lehigh River Watershed through 360° photospheres and interactive storytelling.</p>
+        <p class="desc">Developed and ported a desktop game into a fully immersive VR experience for Meta Quest, exploring the environmental history of the Lehigh River Watershed through 360° photospheres and interactive storytelling.</p>
         <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" onerror="this.remove()" />Unity</span><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" onerror="this.remove()" />C#</span><span>Game Design</span><span>Animation</span></div>
         <div class="card-links">
           <a class="card-link" href="lehigh-rivr.html">View case study</a>
@@ -582,11 +709,11 @@
 
       <!-- After Hours -->
       <a class="card exp flip" href="after-hours.html">
-        <div class="card-media"><img src="/img/after-hours/hero-mockup.png" alt="After Hours app screens on three phones" /></div>
+        <div class="card-media"><img src="/img/after-hours/hero-mockup.webp" alt="After Hours app screens on three phones" /></div>
         <div class="card-body">
           <h4>After Hours</h4>
           <ol class="role-steps">
-            <li><span class="rs-title">Mobile café ordering app</span></li>
+            <li><span class="rs-title">Mobile café ordering app</span><span class="rs-date">Sep 2026</span></li>
           </ol>
           <p class="desc">A pickup-ordering app for a campus that just lost its café: personas, low-fi to high-fi wireframes, drink customization, rewards, and subtle micro-interactions.</p>
           <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span>Prototyping</span><span>Branding</span></div>
@@ -597,14 +724,12 @@
       <!-- Buckled -->
       <article class="card exp">
         <div class="card-media">
-          <span class="badge-wip">In development</span>
-          <!-- TODO: swap the title tile for an in-game screenshot -->
-          <div class="tile tile-buckled"><b>Buckled</b></div>
+          <img src="/img/buckled/buckled-cover.jpg" alt="Buckled title art: two cars crashing in a burst of fire under hand-scrawled lettering" />
         </div>
         <div class="card-body">
           <h4>Buckled</h4>
           <ol class="role-steps">
-            <li><span class="rs-title">First-person horror game</span></li>
+            <li><span class="rs-title">First-person horror game</span><span class="rs-date">Apr 2026</span></li>
           </ol>
           <p class="desc">A first-person horror game built in Unity with HDRP lighting and NavMesh-driven enemy AI.</p>
           <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" onerror="this.remove()" />Unity</span><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" onerror="this.remove()" />C#</span><span>HDRP</span></div>
@@ -615,21 +740,20 @@
 
     </div>
 
-    <p class="more">Looking for smaller experiments? Visit the <a href="/playground.html">playground</a> ✧</p>
   </section>
 
   <!-- SKILLS -->
   <section class="block reveal" id="skills">
     <div class="section-header"><h2>Skills &amp; <em>stack</em></h2><div class="section-line"></div></div>
     <div class="skills">
+      <div class="skill-card"><h4 style="color:#a05a00">Design</h4><div class="pills">
+        <span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" loading="lazy" onerror="this.remove()" />Adobe Photoshop</span><span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/illustrator/illustrator-plain.svg" alt="" loading="lazy" onerror="this.remove()" />Adobe Illustrator</span></div></div>
       <div class="skill-card"><h4 style="color:var(--pink-deep)">3D &amp; Game</h4><div class="pills">
         <span class="pill sp-pink"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="" loading="lazy" onerror="this.remove()" />Blender</span><span class="pill sp-pink"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" onerror="this.remove()" />Unity</span></div></div>
-      <div class="skill-card"><h4 style="color:var(--lilac-dark)">Languages</h4><div class="pills">
+      <div class="skill-card"><h4 style="color:#2a6496">Web Development</h4><div class="pills">
+        <span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.remove()" />React</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Vue.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Next.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Node.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" loading="lazy" onerror="this.remove()" />Express</span></div></div>
+      <div class="skill-card sk-wide"><h4 style="color:var(--lilac-dark)">Languages</h4><div class="pills">
         <span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy" onerror="this.remove()" />Java</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy" onerror="this.remove()" />Python</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/c/c-original.svg" alt="" loading="lazy" onerror="this.remove()" />C</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy" onerror="this.remove()" />C++</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" onerror="this.remove()" />C#</span><span class="pill sp-lilac">SQL</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy" onerror="this.remove()" />HTML</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy" onerror="this.remove()" />CSS</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy" onerror="this.remove()" />JavaScript</span></div></div>
-      <div class="skill-card"><h4 style="color:#2a6496">Frameworks &amp; Libraries</h4><div class="pills">
-        <span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.remove()" />React</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Vue.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Next.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/rails/rails-plain.svg" alt="" loading="lazy" onerror="this.remove()" />Ruby on Rails</span></div></div>
-      <div class="skill-card"><h4 style="color:#a05a00">Databases</h4><div class="pills">
-        <span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" loading="lazy" onerror="this.remove()" />MySQL</span><span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" onerror="this.remove()" />PostgreSQL</span><span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt="" loading="lazy" onerror="this.remove()" />Supabase</span></div></div>
       <div class="skill-card"><h4 style="color:var(--mint-dark)">Tools</h4><div class="pills">
         <span class="pill sp-mint">Microsoft Office</span><span class="pill sp-mint"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/google/google-original.svg" alt="" loading="lazy" onerror="this.remove()" />Google Workspace</span></div></div>
     </div>
@@ -640,16 +764,14 @@
     <div class="section-header"><h2>Let's <em>connect</em></h2><div class="section-line"></div></div>
     <div class="contact">
       <div class="contact-intro">
-        <p>Always happy to chat about design, games, or the perfect matcha. Reach out here or send a message.</p>
+        <p>i would love if you reached out to me about ui/ux, game design, or anything creative you've done in the past month! reach out via email or linkedin!</p>
         <div class="links">
-          <a href="https://linkedin.com/in/chninau" target="_blank" class="link-card"><img src="/img/linkedin-icon-free-png.webp" alt="LinkedIn icon" /><div><strong>LinkedIn</strong><small>Nina Chau</small></div></a>
-          <a href="https://github.com/chninau" target="_blank" class="link-card"><img src="/img/github.png" alt="GitHub icon" /><div><strong>GitHub</strong><small>@chninau</small></div></a>
-          <a href="mailto:chninau@gmail.com" class="link-card"><img src="/img/gmail-logo-on-transparent-white-background-free-vector.jpg" alt="Email icon" /><div><strong>Email</strong><small>chninau@gmail.com</small></div></a>
+          <a href="https://linkedin.com/in/chninau" target="_blank" class="link-card"><img src="/img/linkedin-pink.png" alt="" /><div><strong>LinkedIn</strong><small>Nina Chau</small></div></a>
+          <div class="link-card link-card-static"><img src="/img/email-pink.svg" alt="" /><div><strong>Email</strong><small>chninau@gmail.com</small></div></div>
+          <a href="https://github.com/chninau" target="_blank" class="link-card"><img src="/img/github-pink.png" alt="" /><div><strong>GitHub</strong><small>@chninau</small></div></a>
         </div>
       </div>
       <form class="contact-form" action="https://formspree.io/f/mbdzpvop" method="POST">
-        <!-- Smiski sitting on the edge of the message box -->
-        <div class="smiski smiski-contact" id="smiski-contact" aria-label="3D Smiski waving" role="img"></div>
         <div class="contact-row">
           <div class="contact-field"><label for="contact-name">Name</label><input type="text" id="contact-name" name="name" placeholder="your name" required /></div>
           <div class="contact-field"><label for="contact-email">Email</label><input type="email" id="contact-email" name="email" placeholder="your@email.com" required /></div>
@@ -660,15 +782,17 @@
           <span class="char-count"><span id="char-num">0</span> / 500</span>
         </div>
         <div class="contact-foot">
-          <p class="contact-note">I'll get back to you as soon as I can ✧</p>
-          <button type="submit" class="btn btn-solid">Send message</button>
+          <img src="img/cat-star.png" alt="" class="contact-cat contact-cat-star" aria-hidden="true" />
+          <div class="contact-send">
+            <button type="submit" class="btn btn-solid">Send message</button>
+          </div>
         </div>
       </form>
     </div>
   </section>
 
+  </main>
   <footer>
-    <div>made with ✿ &amp; lots of coffee</div>
     <div>© 2026 Nina Chau</div>
   </footer>
 
@@ -773,6 +897,18 @@
   }
   window.addEventListener('scroll', updateActiveNav);
   updateActiveNav();
+
+  // Lehigh card: play the gameplay preview only while hovered (or tapped on phones)
+  document.querySelectorAll('.gap-preview video').forEach((v) => {
+    const card = v.closest('.card');
+    const play = () => { v.play().catch(() => {}); };
+    const stop = () => { v.pause(); };
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', play);
+    card.addEventListener('focusout', stop);
+    v.addEventListener('click', () => (v.paused ? play() : stop()));
+  });
 </script>
 
 <!-- Waving Smiski: three.js plays both of the model's animations (head + body) together -->
@@ -790,7 +926,7 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     renderer.setSize(box.clientWidth, box.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     box.appendChild(renderer.domElement);
@@ -808,7 +944,7 @@
     const pivot = new THREE.Group();
     scene.add(pivot);
 
-    new GLTFLoader().load('models/smiski.glb', (gltf) => {
+    const loadSmiski = (url, fallback) => new GLTFLoader().load(url, (gltf) => {
       model = gltf.scene;
       // Turn it so its face (which points along Blender's X axis) looks at you
       model.rotation.y = -Math.PI / 2;
@@ -852,7 +988,9 @@
       if (reduce) mixer.update(0.4);
 
       box.classList.add('ready');
-    }, undefined, () => { box.style.display = 'none'; });
+    }, undefined, () => { if (fallback) loadSmiski(fallback); else box.style.display = 'none'; });
+    // Lighter copy of the model (half the download); falls back to the original if it can't load
+    loadSmiski('models/smiski-lite.glb', 'models/smiski.glb');
 
     // Drag to turn the Smiski, then it eases back to face you
     let dragging = false, lastX = 0, spin = 0;
@@ -863,10 +1001,14 @@
     // Pause rendering when this Smiski is off screen
     let onScreen = true;
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) clock.getDelta(); }, { rootMargin: '100px' }).observe(box);
+    // Draw at most 30 times a second: looks the same for this little wave, half the work
+    let pending = 0;
     function tick() {
       requestAnimationFrame(tick);
       if (!onScreen || document.hidden) return;
-      const dt = Math.min(clock.getDelta(), 0.1);
+      pending += Math.min(clock.getDelta(), 0.1);
+      if (pending < 1 / 30) return;
+      const dt = Math.min(pending, 0.1); pending = 0;
       if (mixer && !reduce) mixer.update(dt);
       if (!dragging) spin *= 0.92;
       pivot.rotation.y = spin + (reduce ? 0 : Math.sin(clock.elapsedTime * 0.8) * 0.12);
@@ -876,7 +1018,60 @@
 
   }
   mountSmiski(document.getElementById('smiski'));
-  mountSmiski(document.getElementById('smiski-contact'));
+</script>
+<script>
+  // Nav avatar: wiggle on click, then go to the top of the home page
+  (() => {
+    const logo = document.querySelector('nav .nav-logo');
+    const face = logo && logo.querySelector('.nav-avatar');
+    if (!logo || !face) return;
+    logo.addEventListener('click', (e) => {
+      e.preventDefault();
+      face.classList.remove('wiggle'); void face.offsetWidth; face.classList.add('wiggle');
+      const onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+      if (onHome) { window.scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', location.pathname); }
+      else setTimeout(() => { location.href = 'index.html'; }, 380);
+    });
+  })();
+</script>
+<script>
+  // Animated content: every block on the page slides up and fades in as it scrolls into view
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const groups = [
+      // [selector, stagger in seconds between siblings]
+      ['#hero > div', 0.12],
+      ['.block .section-header', 0],
+      ['#about .about > div', 0.12],
+      ['#projects > .card', 0],
+      ['.proj-list > .card', 0],
+      ['.skills > .skill-card', 0.1],
+      ['.contact > *', 0.12],
+      ['footer', 0]
+    ];
+    const items = [];
+    groups.forEach(([sel, stagger]) => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        el.classList.add('ac');
+        if (stagger) el.style.setProperty('--ac-delay', (i * stagger) + 's');
+        items.push(el);
+      });
+    });
+    const show = (el) => {
+      if (el.classList.contains('ac-in')) return;
+      el.classList.add('ac-in');
+      const settle = (e) => { if (e.target !== el || e.propertyName !== 'transform') return; el.classList.add('ac-done'); el.removeEventListener('transitionend', settle); };
+      el.addEventListener('transitionend', settle);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+    items.forEach(el => io.observe(el));
+    // Reveal anything left once you reach the very bottom, or when it gets keyboard focus
+    const atBottom = () => { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) items.forEach(show); };
+    addEventListener('scroll', atBottom, { passive: true });
+    document.addEventListener('focusin', (e) => { const el = e.target.closest('.ac'); if (el) show(el); });
+  })();
 </script>
 </body>
 </html>

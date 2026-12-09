@@ -1,0 +1,174 @@
+/* ==========================================================
+   POSTER THEME: cobalt blue, red scribbles, yellow hand-lettering
+   Loaded last on every page so it overrides the base styles.
+   To go back: remove the <link rel="stylesheet" href="poster.css"> line from each page.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+@font-face { font-family: 'MaryKate'; src: url('fonts/marykate-regular.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  --pb-blue: #1f3fb0;
+  --pb-blue-dk: #16308f;
+  --pb-red: #e8333f;
+  --pb-yellow: #f4ea3c;
+  --pb-paper: #fbf6e6;
+  --pb-ink: #13245e;
+  --pb-hand: 'MaryKate', 'Permanent Marker', 'Comic Sans MS', cursive;
+  --pb-note: 'Patrick Hand', 'MaryKate', cursive;
+}
+
+/* PAGE: cobalt blue, halftone dots, a big red scribble at the top */
+html {
+  background-color: var(--pb-blue) !important;
+  background-image: radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.6px) !important;
+  background-size: 9px 9px !important;
+}
+html body { position: relative; background: transparent !important; }
+html body::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1500px; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 1500' preserveAspectRatio='none'%3E%3Cpath d='M-80 260 C 220 60 520 120 470 360 C 420 610 60 560 140 360 C 230 140 760 120 980 330 C 1180 520 980 820 760 760 C 540 700 640 420 900 400 C 1160 380 1380 560 1500 470 M 1500 1050 C 1200 900 900 1100 1000 1260 C 1090 1400 1320 1300 1260 1160 C 1190 1000 820 960 600 1120 C 420 1250 160 1240 -80 1120' fill='none' stroke='%23e8333f' stroke-width='78' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat top center / 100% 100%;
+  opacity: .95;
+}
+html body::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.blob-bg, .sparkles, .grain { display: none !important; }
+
+/* NAV: yellow strip with ink lettering and a red shadow */
+html body nav {
+  background: var(--pb-yellow) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 3px solid var(--pb-ink) !important;
+  box-shadow: 6px 6px 0 var(--pb-red) !important;
+}
+html body nav::before { display: none !important; }
+html body nav .nav-logo { color: var(--pb-ink) !important; text-shadow: none !important; font-family: var(--pb-hand) !important; }
+html body nav .nav-links a { color: var(--pb-ink) !important; text-shadow: none !important; font-family: var(--pb-note) !important; font-size: 1.05rem !important; text-transform: lowercase; letter-spacing: .02em; }
+html body nav .nav-links a:hover, html body nav .nav-links a.active { color: var(--pb-red) !important; }
+html body nav .progress { background: var(--pb-red) !important; }
+
+/* HERO: lettering straight on the blue poster */
+.hero, .page-hero {
+  --text: #fffdf3; --text-muted: #dfe6ff; --brown: #fffdf3; --brown-muted: #dfe6ff;
+  color: #fffdf3; position: relative;
+}
+html body .hero .hero-bigname, html body .hero-greeting {
+  font-family: var(--pb-note) !important; color: #fff !important; font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
+  text-decoration: underline; text-decoration-color: var(--pb-yellow); text-underline-offset: .25em; text-decoration-thickness: 2px;
+}
+html body .hero .hero-name, html body .hero h1, html body .page-hero-title {
+  font-family: var(--pb-hand) !important; font-weight: 400 !important; color: var(--pb-yellow) !important;
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem) !important; line-height: 1 !important; letter-spacing: .01em !important;
+  text-shadow: 4px 4px 0 var(--pb-ink);
+}
+html body .hero .hero-name em, html body .hero h1 em, html body .hero .grad, html body .page-hero-title em {
+  font-family: var(--pb-hand) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important;
+  font-size: 1em !important; line-height: inherit !important; transform: none !important; display: inline !important; font-style: normal !important;
+  text-decoration: underline wavy var(--pb-red); text-decoration-thickness: 4px; text-underline-offset: .18em;
+}
+html body .hero .hero-bio, html body .hero .lede, html body .page-hero-desc { color: #eef1ff !important; font-size: 1.12rem !important; }
+html body .hero .kicker, html body .page-hero-eyebrow, html body .hero .back-link { color: var(--pb-yellow) !important; font-family: var(--pb-note) !important; font-size: 1.15rem !important; }
+/* Doodle stars + smile, bottom-left of the hero */
+html body section.hero::after {
+  content: ''; position: absolute; left: 0; bottom: 1.5rem; width: 90px; height: 70px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 70' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8 l5 13 13 1 -10 8 4 13 -12 -8 -12 8 4 -13 -10 -8 13 -1z'/%3E%3Cpath d='M58 4 l4 11 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z'/%3E%3Cpath d='M30 56 q14 12 28 0'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* BUTTONS: yellow with ink text and a red offset shadow */
+html body .btn, html body .hero .btn {
+  font-family: var(--pb-note) !important; font-size: 1.15rem !important; letter-spacing: .02em !important;
+  border: 3px solid var(--pb-ink) !important; border-radius: 10px !important;
+  box-shadow: 4px 4px 0 var(--pb-red) !important; transform: none !important;
+}
+html body .btn-solid, html body .hero .btn-solid { background: var(--pb-yellow) !important; color: var(--pb-ink) !important; }
+html body .btn-ghost, html body .hero .btn-ghost { background: #fff !important; color: var(--pb-ink) !important; }
+html body .btn:hover { background: #fff !important; color: var(--pb-red) !important; }
+
+/* HERO PHOTO: taped-on print */
+.hero-photo-frame { background: #fff !important; padding: 8px !important; border-radius: 6px !important; transform: rotate(2.5deg); box-shadow: 10px 10px 0 var(--pb-red); animation: none !important; }
+.hero-photo-frame img { border-radius: 2px !important; border: none !important; }
+
+/* SECTIONS: paper sheets laid on the poster */
+html body section.block, html body .playground-section, html body .graveyard-section {
+  background: var(--pb-paper) !important;
+  border: 3px solid var(--pb-ink) !important;
+  border-radius: 6px !important;
+  box-shadow: 12px 12px 0 var(--pb-red) !important;
+  padding: 3rem clamp(1.2rem, 4vw, 3rem) !important;
+  margin: 3.5rem 0 !important;
+  position: relative;
+}
+html body section.block:nth-of-type(even) { box-shadow: 12px 12px 0 var(--pb-yellow), 12px 12px 0 3px var(--pb-ink) !important; }
+
+/* SECTION TITLES: hand-lettered ink with a yellow highlighter swipe */
+html body .section-header h2, html body #about .section-header h2, html body section.block > h2, html body .playground-section h2, html body .graveyard-section h2 {
+  font-family: var(--pb-hand) !important; font-weight: 400 !important; color: var(--pb-ink) !important;
+  font-size: clamp(2.2rem, 4.2vw, 3.2rem) !important; letter-spacing: .01em !important; line-height: 1.05 !important; white-space: normal !important;
+}
+html body .section-header h2 em, html body #about .section-header h2 em, html body section.block > h2 em, html body .playground-section h2 em {
+  font-family: var(--pb-hand) !important; color: var(--pb-red) !important; font-style: normal !important; font-size: 1em !important;
+  line-height: inherit !important; transform: none !important; display: inline !important; margin: 0 !important;
+  background: linear-gradient(transparent 58%, var(--pb-yellow) 58%, var(--pb-yellow) 92%, transparent 92%) !important;
+  padding: 0 .1em;
+}
+html body .section-line { background: none !important; border-top: 3px dashed var(--pb-ink) !important; opacity: .35; height: 0 !important; }
+html body .eyebrow { font-family: var(--pb-note) !important; color: var(--pb-red) !important; font-size: 1.1rem !important; }
+html body .eyebrow .num { color: var(--pb-blue) !important; }
+
+/* CARDS inside the sheets: crisp ink outlines and hard shadows */
+html body .card, html body .skill-card, html body .link-card, html body .play-card, html body .grave-card {
+  background: #fff !important; border: 2.5px solid var(--pb-ink) !important; border-radius: 8px !important;
+  box-shadow: 6px 6px 0 var(--pb-blue) !important;
+}
+html body .card:hover, html body .skill-card:hover, html body .link-card:hover, html body .play-card:hover { transform: translate(-2px,-2px) !important; box-shadow: 9px 9px 0 var(--pb-red) !important; }
+html body #projects .card h4, html body .card h4 { font-family: var(--pb-hand) !important; color: var(--pb-ink) !important; font-size: 2.1rem !important; font-weight: 400 !important; }
+html body .rs-title { color: var(--pb-red) !important; font-family: var(--pb-note) !important; font-size: 1.25rem !important; }
+html body .role-steps::before { background: var(--pb-red) !important; }
+html body .role-steps li::before { border-color: var(--pb-red) !important; }
+html body .role-steps li:last-child::before { background: var(--pb-red) !important; }
+html body #projects .card-link, html body .card-link {
+  background: var(--pb-blue) !important; color: var(--pb-yellow) !important; border: 2.5px solid var(--pb-ink) !important;
+  font-family: var(--pb-note) !important; font-size: 1.1rem !important; text-transform: none !important; border-radius: 8px !important;
+}
+html body #projects .card-link:hover, html body .card-link:hover { background: var(--pb-yellow) !important; color: var(--pb-ink) !important; }
+html body .card-media { border-right: 2.5px solid var(--pb-ink); }
+html body .exp.flip .card-media { border-right: none; border-left: 2.5px solid var(--pb-ink); }
+html body .about-photo { background: #fff !important; padding: 6px !important; border: 2.5px solid var(--pb-ink); border-radius: 6px !important; transform: rotate(-2deg); box-shadow: 8px 8px 0 var(--pb-yellow); }
+html body .about h3, html body #about .about h3 { font-family: var(--pb-hand) !important; color: var(--pb-ink) !important; font-size: 2rem !important; }
+html body .about h3 em, html body #about .about h3 em { font-family: var(--pb-hand) !important; display: inline !important; color: var(--pb-red) !important; transform: none !important; font-size: 1em !important; line-height: inherit !important; }
+html body .skill-card h4 { font-family: var(--pb-note) !important; font-size: 1.2rem !important; letter-spacing: .02em !important; text-transform: none !important; }
+
+/* CONTACT FORM */
+html body .contact-form { background: #fff !important; border: 2.5px solid var(--pb-ink) !important; border-radius: 8px !important; box-shadow: 8px 8px 0 var(--pb-blue) !important; }
+html body .contact-form label { color: var(--pb-red) !important; font-family: var(--pb-note) !important; text-transform: lowercase !important; font-size: 1.25rem !important; }
+html body .contact-field input, html body .contact-field textarea { border: 2px solid var(--pb-ink) !important; border-radius: 6px !important; background: var(--pb-paper) !important; }
+
+/* FOOTER, scroll cue and other text that sits on the blue */
+html body footer, html body footer *, html body .scroll-cue { color: #fffdf3 !important; }
+html body footer a { color: var(--pb-yellow) !important; }
+html body .more { color: var(--pb-ink) !important; }
+html body .more a { color: var(--pb-red) !important; }
+html body footer { font-family: var(--pb-note); font-size: 1.1rem; border-top: none !important; }
+
+@media (max-width: 760px) {
+  html body::before { height: 1100px; }
+  html body section.block, html body .playground-section, html body .graveyard-section { box-shadow: 7px 7px 0 var(--pb-red) !important; }
+  html body section.hero::after { display: none; }
+}
+
+/* Smaller hero headline so it fits in about three lines */
+html body section.hero .hero-name { font-size: clamp(2.4rem, 4.6vw, 3.8rem) !important; }
+/* Cards that live in the case-study heroes: paper with ink text */
+html body .hero .hm, html body .hero .phase {
+  --text: var(--pb-ink); --text-muted: #45507e;
+  background: var(--pb-paper) !important; border: 2.5px solid var(--pb-ink) !important; border-radius: 8px !important; box-shadow: 6px 6px 0 var(--pb-red) !important; color: var(--pb-ink) !important;
+}
+html body .hero .hm b { background: none !important; -webkit-text-fill-color: var(--pb-blue) !important; color: var(--pb-blue) !important; font-family: var(--pb-hand) !important; font-weight: 400 !important; font-size: 2.6rem !important; }
+html body .hero .phase b { color: var(--pb-ink) !important; font-family: var(--pb-hand) !important; font-weight: 400 !important; font-size: 1.6rem !important; }
+html body .hero .phase p, html body .hero .hm span { color: #45507e !important; }
+html body .hero .meta span, html body .hero .meta b { color: #fffdf3 !important; }
+/* Playground card titles */
+html body .play-card h3, html body .grave-body h4 { font-family: var(--pb-hand) !important; font-weight: 400 !important; color: var(--pb-ink) !important; font-size: 1.7rem !important; }
+html body .project-link { font-family: var(--pb-note) !important; background: var(--pb-blue) !important; color: var(--pb-yellow) !important; border: 2.5px solid var(--pb-ink) !important; border-radius: 8px !important; font-size: 1.05rem !important; }
+html body .project-link:hover { background: var(--pb-yellow) !important; color: var(--pb-ink) !important; box-shadow: none !important; }
