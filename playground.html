@@ -429,6 +429,13 @@
   .sd-banner { position: relative; height: 180px; background: radial-gradient(circle at 70% 40%, #3b2a6e 0%, #1a1233 55%, #0d0a1f 100%); border-bottom: 1px solid rgba(245,198,208,0.4); }
   .sd-banner .play-card-banner { position: absolute; inset: 0; height: 100%; border-bottom: 0; }
   .sd-badge { position: absolute; left: 12px; top: 12px; font-family: 'Futura', 'Jost', sans-serif; font-weight: 500; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #5a3d00; background: #ffd84d; padding: .35rem .7rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+  /* PAGE NAV: every link is a page; the current one is highlighted */
+  nav .nav-links a[aria-current="page"] { color: #c84b77 !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  @media (max-width: 430px) { nav .nav-links li:nth-child(4) { display: list-item !important; } }
+  /* In-page tabs (were in the nav) */
+  .pg-tabs { display: flex; justify-content: center; gap: .6rem; margin-top: 1.4rem; flex-wrap: wrap; }
+  .pg-tabs a { font-family: 'Futura', 'Jost', sans-serif; font-weight: 500; font-size: .85rem; letter-spacing: .04em; text-decoration: none; color: #c84b77; padding: .45rem 1rem; border-radius: 999px; border: 1px solid rgba(200,75,119,.35); background: rgba(255,255,255,.6); }
+  .pg-tabs a:hover { background: #fff; }
 </style>
 </head>
 <body>
@@ -462,8 +469,10 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo"><img src="img/nav-avatar.png" alt="Nina Chau, back to home" class="nav-avatar" /></a>
     <ul class="nav-links">
-      <li><a href="#fun-projects">fun projects</a></li>
-      <li><a href="#graveyard">project graveyard</a></li>
+      <li><a href="index.html">work</a></li>
+      <li><a href="playground.html" aria-current="page">playground</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
     </ul>
   </div>
 </nav>
@@ -478,7 +487,7 @@
       <img class="pg-title" src="img/playground-title.png" alt="" aria-hidden="true" />
       <img class="pg-cat" src="img/playground-cat.png" alt="" aria-hidden="true" />
     </h1>
-    <p class="page-hero-desc">My fun grounds: side projects, experiments, and things I made just because.</p>
+    <p class="page-hero-desc">Some random and fun work I made because I think it's cool!</p>
   </div>
 
   <!-- PLAYGROUND PROJECTS -->
@@ -494,7 +503,7 @@
       <!-- Star Dash (game jam winner) -->
       <div class="play-card">
         <div class="sd-banner">
-          <img class="play-card-banner" src="img/star-dash/star-dash-cover.png" alt="Star Dash cover art: a little star running from a black hole" onerror="this.remove()" />
+          <img class="play-card-banner" src="img/star-dash/star-dash-cover.jpg" alt="Star Dash cover art: a little star running from a black hole" onerror="this.remove()" />
           <span class="sd-badge">Game Jam Winner</span>
         </div>
         <div class="play-card-body">
@@ -565,11 +574,10 @@
       <h2>Project <em>Graveyard</em></h2>
       <div class="section-line"></div>
     </div>
-    <p class="graveyard-intro">Side projects I closed or no longer maintain. They lived, they shipped (or didn't), and I learned a ton from each one.</p>
+    <p class="graveyard-intro">Side projects I closed or no longer maintain.</p>
 
     <div class="grave-list">
       <div class="grave-card">
-        <div class="grave-icon" style="background: #e8f5e2;" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2e7a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1"/><path d="m13 12 4-4"/><path d="M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2"/></svg></div>
         <div class="grave-body">
           <h4>NourishLU</h4>
           <p>Lehigh Fall 2025 Hackathon · A web app that helps Lehigh students find filling dining hall meals that fit their calorie and macro goals, with a chatbot assistant. I built the React frontend's navigation, header and site pages.</p>

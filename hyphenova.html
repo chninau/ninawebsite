@@ -468,6 +468,10 @@
   .more-card b { display: block; font-family: 'Futura', 'Jost', sans-serif; font-weight: 500; font-size: 1.15rem; margin-bottom: .35rem; color: var(--text); }
   .more-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.55; }
   @media (max-width: 820px) { .more-grid { grid-template-columns: 1fr; } }
+  /* PAGE NAV: every link is a page; the current one is highlighted */
+  nav .nav-links a[aria-current="page"] { color: #c84b77 !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  @media (max-width: 430px) { nav .nav-links li:nth-child(4) { display: list-item !important; } }
+  .team-quote { margin: 1.6rem 0 0; padding: 1.1rem 1.4rem; border-left: 4px solid var(--hyp-primary); background: rgba(255,255,255,.7); border-radius: 0 16px 16px 0; font-size: 1.05rem; color: var(--text); max-width: 680px; }
 </style>
 </head>
 <body>
@@ -502,11 +506,10 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo"><img src="img/nav-avatar.png" alt="Nina Chau, back to home" class="nav-avatar" /></a>
     <ul class="nav-links">
-      <li><a href="index.html#about">about</a></li>
-      <li><a href="index.html#projects">projects</a></li>
+      <li><a href="index.html">work</a></li>
       <li><a href="playground.html">playground</a></li>
-      <li><a href="index.html#skills">skills</a></li>
-      <li><a href="index.html#contact">contact</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
     </ul>
   </div>
   <div class="progress" id="progress"></div>
@@ -713,6 +716,18 @@
   <!-- 04 SOLUTION & RESULTS -->
   <section class="block reveal" id="results">
     <h2 class="case-h2"><span class="num">04.</span> Solution &amp; Results</h2>
+    <div class="sub-block">
+    <h3 class="sub-h">A media review flow that's <em>easy to follow</em></h3>
+    <p class="body">Before, brands reviewed deliverables in a separate media review area instead of alongside their messages. To check a creator's work, they had to find the right message and download the video themselves, and the steps to get there were scattered and hard to follow.</p>
+    <p class="body">I redesigned media review into one clear flow: each deliverable has its own spot, brands can comment on or accept it right there, and status labels show who's up next. It's the part of this internship I'm most proud of.</p>
+    </div>
+    <div class="sub-block">
+    <h3 class="sub-h">Matching that works <em>the same everywhere</em></h3>
+    <p class="body">The mobile app already let users swipe on a match, the way dating apps let you like someone, so I brought the same interaction to the desktop app. Keeping it consistent across both means people recognize it right away, whichever screen they're on.</p>
+    </div>
+    <div class="sub-block">
+    <h3 class="sub-h">What <em>shipped</em></h3>
+    <p class="body">I built the desktop app's entire current build, from my own wireframes to the code.</p>
     <div class="hero-metrics results-metrics">
       <div class="hm"><b>70+</b><span>Screens Designed</span></div>
       <div class="hm"><b>55</b><span>Reusable Components</span></div>
@@ -720,6 +735,8 @@
       <div class="hm"><b>42</b><span>Developer-Ready Specs</span></div>
       <div class="hm"><b>4.5:1</b><span>Text Contrast (WCAG AA)</span></div>
       <div class="hm"><b>~½ day</b><span>New Intern Onboarding</span></div>
+    </div>
+    <blockquote class="team-quote">My team described me as <b>hardworking, proactive and curious</b>.</blockquote>
     </div>
   </section>
 
@@ -740,7 +757,7 @@
     <div class="more-grid">
       <a class="more-card" href="after-hours.html"><img src="img/after-hours/hero-mockup.webp" alt="" loading="lazy" /><div><b>After Hours</b><p>A pickup-ordering app for a campus that just lost its café: personas, low-fi to high-fi wireframes, drink customization, rewards, and subtle micro-interactions.</p></div></a>
       <a class="more-card" href="lehigh-rivr.html"><img src="img/1gap.webp" alt="" loading="lazy" /><div><b>Lehigh RiVR</b><p>Developed and ported a desktop game into a fully immersive VR experience for Meta Quest, exploring the environmental history of the Lehigh River Watershed through 360° photospheres and interactive storytelling.</p></div></a>
-      <a class="more-card" href="buckled.html"><img src="img/buckled/buckled-cover.jpg" alt="" loading="lazy" /><div><b>Buckled</b><p>A first-person horror game built in Unity with HDRP lighting and NavMesh-driven enemy AI.</p></div></a>
+      <a class="more-card" href="buckled.html"><img src="img/buckled/buckled-cover.jpg" alt="" loading="lazy" /><div><b>Buckled</b><p>A first-person psychological horror game inspired by Roblox horror games like The Mimic, with NavMesh enemy AI built in Unity.</p></div></a>
     </div>
   </section>
 
@@ -763,7 +780,7 @@
   // Fade sections in as they scroll into view
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.1 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Count the design system stats up when they appear

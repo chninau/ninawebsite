@@ -481,6 +481,18 @@
   .more-card b { display: block; font-family: 'Futura', 'Jost', sans-serif; font-weight: 500; font-size: 1.15rem; margin-bottom: .35rem; }
   .more-card p { font-size: .88rem; opacity: .8; line-height: 1.55; }
   @media (max-width: 820px) { .more-grid { grid-template-columns: 1fr; } }
+  /* PAGE NAV: every link is a page; the current one is highlighted */
+  nav .nav-links a[aria-current="page"] { color: #c84b77 !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  @media (max-width: 430px) { nav .nav-links li:nth-child(4) { display: list-item !important; } }
+  /* Photo + text layout */
+  .rv-fig { margin: 1.4rem 0; max-width: 900px; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+  .rv-fig img { display: block; width: 100%; height: auto; }
+  .rv-fig figcaption { padding: .8rem 1.1rem; font-size: .88rem; color: var(--text-muted); }
+  .rv-fig figcaption b { color: var(--text); font-weight: 600; }
+  .rv-fig-narrow { max-width: 420px; }
+  .rv-fig-wide { max-width: 1000px; }
+  .rv-fig-narrow img { background: #fff; }
+  .rv-credit { margin-top: 1.6rem; font-size: .8rem; color: var(--text-muted); font-style: italic; }
 </style>
 </head>
 <body>
@@ -515,11 +527,10 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo"><img src="img/nav-avatar.png" alt="Nina Chau, back to home" class="nav-avatar" /></a>
     <ul class="nav-links">
-      <li><a href="index.html#about">about</a></li>
-      <li><a href="index.html#projects">projects</a></li>
+      <li><a href="index.html">work</a></li>
       <li><a href="playground.html">playground</a></li>
-      <li><a href="index.html#skills">skills</a></li>
-      <li><a href="index.html#contact">contact</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
     </ul>
   </div>
   <div class="progress" id="progress"></div>
@@ -551,80 +562,74 @@
     </div>
   </header>
 
-  <!-- OVERVIEW -->
+  <!-- 01 OVERVIEW -->
   <section class="block reveal" id="sec-overview">
     <h2 class="case-h2"><span class="num">01.</span> Overview</h2>
     <p class="body">At Lehigh University, I worked with Lehigh RiVR (Research Immersive Virtual Reality) as a research &amp; development fellow. Our team took a desktop game about the industrial history of the Lehigh River watershed and its environmental impact over the years, and turned it into an immersive VR experience for Meta Quest, told through 360° photospheres and interactive storytelling.</p>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="block reveal" id="sec-problem">
-    <h2 class="case-h2"><span class="num">02.</span> Problem</h2>
-    <div class="sub-block">
-    <h3 class="sub-h">A 50-minute desktop game, <em>rethought for a headset</em></h3>
-    <p class="body">The desktop version of Watershed Explorers takes over 50 minutes to play, which is too long for a headset, especially for people trying VR for the first time. The goal was a shorter, roughly 20-minute experience focused on the watershed's industrial history.</p>
-    </div>
-  </section>
-
-  <!-- DESIGN PROCESS -->
+  <!-- 02 DESIGN PROCESS -->
   <section class="block reveal" id="sec-designprocess">
-    <h2 class="case-h2"><span class="num">03.</span> Design Process</h2>
+    <h2 class="case-h2"><span class="num">02.</span> Design Process</h2>
     <div class="sub-block">
-    <h3 class="sub-h">Grounded in <em>published research</em></h3>
-    <p class="body">The project builds on research from Lehigh's team on how to adapt a long desktop VR lesson for headsets.</p>
-    <a class="paper" href="https://www.researchgate.net/publication/381170942_Designing_for_headset_VR_from_a_longer_desktop_VR_learning_experience_Watershed_Explorers_Industrial_History" target="_blank" aria-label="Read the paper on ResearchGate">
-      <!-- Mini page preview of the paper -->
-      <div class="paper-page" aria-hidden="true">
-        <small>iLRN 2024</small>
-        <strong>Designing for headset VR from a longer desktop VR learning experience</strong>
-        <em>Watershed Explorers: Industrial History</em>
-        <span class="pl w80"></span><span class="pl"></span><span class="pl w90"></span><span class="pl w60"></span>
-        <span class="pl-head"></span>
-        <span class="pl"></span><span class="pl w90"></span><span class="pl w70"></span><span class="pl"></span><span class="pl w50"></span>
-      </div>
-      <div class="paper-info">
-        <span class="label">iLRN 2024 · Practitioner Proceedings</span>
-        <h3>Designing for headset VR from a longer desktop VR learning experience: Watershed Explorers: Industrial History</h3>
-        <p>Bodzin, Araujo-Junior, Hammond, Pan, Anastasio, Burd, Jhaveri &amp; Le · Lehigh University</p>
-        <p class="paper-sum">How the team cut a 50+ minute desktop VR lesson down to a 20-minute headset experience, and what informal usability testing changed.</p>
-        <span class="btn">Read the paper</span>
-      </div>
-    </a>
+    <h3 class="sub-h">Starting from a <em>desktop field trip</em></h3>
+    <p class="body">The game began as a desktop virtual field trip of the Lehigh Gap. Players explore real places through 360° photos, examine objects like coal, and read about the zinc company that once polluted the area.</p>
+    <figure class="rv-fig">
+      <img src="img/lehigh/coal-and-signs.webp" alt="Left: a guide character asks the player to examine four rocks, including coal. Right: an interpretive sign about the New Jersey Zinc Company smelting pot" loading="lazy" />
+      <figcaption><b>Exploring the Lehigh Gap</b> · examining rocks and reading about the New Jersey Zinc Company</figcaption>
+    </figure>
+    <figure class="rv-fig">
+      <img src="img/lehigh/acid-rain.webp" alt="Left: healthy trees as the guide warns that rain is coming. Right: the same trees bare and dead after acid rain" loading="lazy" />
+      <figcaption><b>Seeing the impact</b> · players watch acid rain from the zinc smelters kill the forest</figcaption>
+    </figure>
+    </div>
+    <div class="sub-block">
+    <h3 class="sub-h">Grounded in <em>research</em></h3>
+    <p class="body">Lehigh's team studied the desktop field trip with visitors at public outreach events, looking at how presence, immersion and the game's design features relate to engagement and learning.</p>
+    <figure class="rv-fig rv-fig-narrow">
+      <img src="img/lehigh/research-model.webp" alt="Two path diagrams linking presence, immersion and design features to engagement, learning about the local environment, and affective learning" loading="lazy" />
+      <figcaption><b>The research model</b> · how presence, immersion and design features connect to engagement and learning</figcaption>
+    </figure>
+    <div class="links" style="margin-top:1.2rem;"><a href="https://www.researchgate.net/publication/375997128_Implementation_of_a_desktop_virtual_reality_field_trip_in_public_outreach_settings" target="_blank" rel="noopener" class="btn">Read the paper</a></div>
     </div>
     <div class="sub-block">
     <h3 class="sub-h">Less reading, <em>more exploring</em></h3>
-    <div class="decide">
-      <div><b>One photosphere per site</b><p>Each location became a single 360° photosphere with short narrative text, instead of several scenes with narration.</p></div>
-      <div><b>Fewer signs to read</b><p>Interpretive signs were cut, since earlier testing found many young players skipped them anyway.</p></div>
-      <div><b>A heads-up display</b><p>A location panel, compass, progress tracker, narration log and options (volume and Spanish) stay out of the way of the story text.</p></div>
-      <div><b>Text you can adjust</b><p>Players can resize the narration panel and move it left or right, so it's comfortable to read in the headset.</p></div>
-    </div>
-    </div>
-    <div class="sub-block">
-    <h3 class="sub-h">What I <em>designed and built</em></h3>
-    <div class="decide">
-      <div><b>Game logic and mechanics</b><p>Programmed the game logic and mechanics in Unity and C#, shaping how players explore each site and move through the story.</p></div>
-      <div><b>Design and animation</b><p>Designed and animated parts of the experience so the world feels alive and easy to follow in the headset.</p></div>
-      <div><b>User studies</b><p>Ran studies with players to see how they experienced the game, including whether they reached a focused flow state.</p></div>
-      <div><b>Research writing</b><p>Helped write up our research, turning what we built and learned from players into findings the team could share.</p></div>
-    </div>
-    <div class="todo" style="margin-top:1.2rem;">Coming next: your development screenshots and documentation.</div>
+    <p class="body">The desktop version takes over 50 minutes, which is too long for a headset, so the VR version aims for about 20. Each location became a single photosphere with short narrative text, most interpretive signs were cut, and a heads-up display keeps the compass, progress and options out of the way of the story.</p>
     </div>
   </section>
 
-  <!-- SOLUTION &AMP; RESULTS -->
-  <section class="block reveal" id="sec-solutionampres">
-    <h2 class="case-h2"><span class="num">04.</span> Solution &amp; Results</h2>
-    <div class="todo">Coming next: what shipped, and what changed for players or the research team.</div>
-  </section>
-
-  <!-- REFLECTION -->
-  <section class="block reveal" id="sec-reflection">
-    <h2 class="case-h2"><span class="num">05.</span> Reflection</h2>
+  <!-- 03 MY CONTRIBUTION -->
+  <section class="block reveal" id="sec-contribution">
+    <h2 class="case-h2"><span class="num">03.</span> My Contribution</h2>
     <div class="sub-block">
-
-    <div class="todo">Coming next: 2–3 sentences on what you learned designing for VR.</div>
+    <h3 class="sub-h">A guide that <em>follows you</em></h3>
+    <p class="body">I designed the guide so it follows players as they move, leading them to the next stop on the trail.</p>
+    <figure class="rv-fig">
+      <img src="img/lehigh/guide-follow.webp" alt="Left: the guide character says Click on me to start the checklist. Right: the guide says Follow me, over here, to the next stop on the trail, next to a green arrow" loading="lazy" />
+      <figcaption><b>The guide</b> · starting the checklist, then leading the player to the next stop</figcaption>
+    </figure>
     </div>
+    <div class="sub-block">
+    <h3 class="sub-h">Game <em>logic</em></h3>
+    <p class="body">In Unity and C#, I programmed the hover effects, sound, haptics, the pause menu, and the animation at the start of onboarding.</p>
+    <figure class="rv-fig rv-fig-wide">
+      <img src="img/lehigh/unity-pause-menu.webp" alt="Unity editor showing the VR pause menu with a subtitles toggle and volume slider, and the pause button's On Click events in the Inspector" loading="lazy" />
+      <figcaption><b>The pause menu in Unity</b> · subtitles and volume, wired to the pause button's click events</figcaption>
+    </figure>
+    </div>
+    <div class="sub-block">
+    <h3 class="sub-h">Color that <em>points the way</em></h3>
+    <p class="body">I made key words stand out in color and paired them with pictures, so players can tell what to do without relying on color alone.</p>
+    <figure class="rv-fig rv-fig-wide">
+      <img src="img/lehigh/unity-help-keywords.webp" alt="Unity editor showing a Need Help panel where Brownie, Info Signs, Rocks and Arrow are highlighted in yellow, each with an icon" loading="lazy" />
+      <figcaption><b>The help panel</b> · each key word in yellow, with its own icon</figcaption>
+    </figure>
+    </div>
+    <div class="sub-block">
+    <h3 class="sub-h">Testing with <em>real players</em></h3>
+    <p class="body">We tested the game with visitors at a summer expo. Players filled out a form about their engagement and learning, so we could see whether they understood the content and what they would improve.</p>
+    </div>
+    <p class="rv-credit">Field trip screenshots and research model from Bodzin et al., "Implementation of a desktop virtual reality field trip in public outreach settings" (2023).</p>
   </section>
 
   <!-- MORE CASE STUDIES -->
@@ -633,7 +638,7 @@
     <div class="more-grid">
       <a class="more-card" href="hyphenova.html"><img src="img/hyphenova/desktop-matches.webp" alt="" loading="lazy" /><div><b>Hyphenova</b><p>Turned a draft desktop experience into full wireframes, designed the mobile app's light mode and the analytics app layout, then built the desktop app from my own wireframes in React.</p></div></a>
       <a class="more-card" href="after-hours.html"><img src="img/after-hours/hero-mockup.webp" alt="" loading="lazy" /><div><b>After Hours</b><p>A pickup-ordering app for a campus that just lost its café: personas, low-fi to high-fi wireframes, drink customization, rewards, and subtle micro-interactions.</p></div></a>
-      <a class="more-card" href="buckled.html"><img src="img/buckled/buckled-cover.jpg" alt="" loading="lazy" /><div><b>Buckled</b><p>A first-person horror game built in Unity with HDRP lighting and NavMesh-driven enemy AI.</p></div></a>
+      <a class="more-card" href="buckled.html"><img src="img/buckled/buckled-cover.jpg" alt="" loading="lazy" /><div><b>Buckled</b><p>A first-person psychological horror game inspired by Roblox horror games like The Mimic, with NavMesh enemy AI built in Unity.</p></div></a>
     </div>
   </section>
 
@@ -656,7 +661,7 @@
   // Fade sections in as they scroll into view
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.1 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Cursor-reactive blobs

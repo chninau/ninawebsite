@@ -570,6 +570,24 @@
   /* PROJECT CARDS: buttons sit at the bottom of each card */
   #projects .exp > .card-body { display: flex; flex-direction: column; }
   #projects .exp > .card-body > .card-links { margin-top: auto; padding-top: 1.2rem; }
+  /* PAGE NAV: every link is a page; the current one is highlighted */
+  nav .nav-links a[aria-current="page"] { color: #c84b77 !important; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  @media (max-width: 430px) { nav .nav-links li:nth-child(4) { display: list-item !important; } }
+  /* PROJECT CARDS: crisp outline on hover instead of a soft blurred shadow */
+  #projects .card { transition: box-shadow .15s ease, border-color .15s ease !important; }
+  #projects .card:hover, #projects .card:focus-within { box-shadow: 0 0 0 2px #c84b77 !important; border-color: #c84b77 !important; }
+  /* WHOLE CARD CLICKABLE: the case study link stretches over the card; other buttons stay on top */
+  #projects .card { position: relative; cursor: default; }
+  #projects .card-over { position: relative; z-index: 2; }
+  /* CARD BUTTON: same on every card. Hovering anywhere on a card lightens its case-study button
+     (the Lehigh "Play it" button only lightens when you hover it directly) */
+  /* SELECTED WORK: Professional / Personal groups, newest first */
+  .work-group { font-family: 'Futura', 'Jost', sans-serif; font-weight: 500; font-size: 1.35rem; color: var(--text); margin: 2.2rem 0 1rem; display: flex; align-items: center; gap: .8rem; }
+  .section-header + .work-group, #projects > .work-group:first-of-type { margin-top: .4rem; }
+  .work-group::after { content: ''; flex: 1; height: 1px; background: rgba(200,75,119,.2); }
+  .ca-media { background: #e3f1ed; }
+  /* Only the buttons are links; the card itself keeps its hover outline */
+  #projects .card-link { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -604,11 +622,10 @@
   <div class="nav-inner">
     <a href="#hero" class="nav-logo"><img src="img/nav-avatar.png" alt="Nina Chau, back to home" class="nav-avatar" /></a>
     <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="/playground.html">playground</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#contact">contact</a></li>
+      <li><a href="index.html" aria-current="page">work</a></li>
+      <li><a href="playground.html">playground</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
     </ul>
   </div>
 </nav>
@@ -625,12 +642,12 @@
       <p class="hero-bio">I design and build human-centered experiences, from UI/UX to games, with accessibility and real people in mind.</p>
       <div class="hero-ctas">
         <a href="#projects" class="btn btn-solid">See my work</a>
-        <a href="#contact" class="btn btn-ghost">Say hello</a>
+        <a href="about.html#contact" class="btn btn-ghost">Say hello</a>
       </div>
     </div>
     <div class="hero-photo">
       <div class="hero-photo-frame">
-        <img src="/img/FullSizeRender.webp" alt="Photo of Nina Chau" />
+        <img src="img/FullSizeRender.webp" alt="Photo of Nina Chau" />
       </div>
       <!-- Waving Smiski (3D model made in Blender) -->
       <div class="smiski" id="smiski" aria-label="3D Smiski waving hi" role="img">
@@ -638,31 +655,16 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="block reveal" id="about">
-    <div class="section-header"><h2>About <em>me</em></h2><div class="section-line"></div></div>
-    <div class="about">
-      <div>
-        <div class="about-photo"><img src="/img/me.webp" alt="Photo of Nina Chau" /></div>
-      </div>
-      <div>
-        <h3>hey, I'm <em>Nina</em></h3>
-        <p>I'm in the Integrated Degree in Engineering, Arts &amp; Sciences (IDEAS) honors program at Lehigh University, where I study Computer Science and UX Design!</p>
-        <p>I love UI/UX design, game development, R&amp;D, and software engineering. I'm passionate about keeping design human-centered, especially with the rise of AI, and I care a lot about accessible design and keeping diverse users in mind.</p>
-        <p>For me, AI is a tool for efficiency and productivity, not the one steering the wheel when I make design decisions.</p>
-        <p>Currently working on a few passion projects. Always happy to chat :)</p>
-      </div>
-    </div>
-  </section>
 
   <!-- PROJECTS -->
   <section class="block reveal" id="projects">
     <div class="section-header"><h2>Selected <em>work</em></h2><div class="section-line"></div></div>
 
     <!-- PROFESSIONAL -->
+    <h3 class="work-group">Professional</h3>
 
     <!-- FEATURED: Hyphenova -->
-    <a class="card exp hyp-card" href="hyphenova.html">
+    <article class="card exp hyp-card">
       <div class="card-body">
         <h4>Hyphenova</h4>
         <!-- Two roles as a mini timeline -->
@@ -672,22 +674,22 @@
         </ol>
         <p class="desc">Turned a draft desktop experience into full wireframes, designed the mobile app's light mode and the analytics app layout, then built the desktop app from my own wireframes in React.</p>
         <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span>Design Systems</span><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.remove()" />React</span><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Node.js</span></div>
-        <div class="card-links"><span class="card-link">Read case study</span></div>
+        <div class="card-links"><a class="card-link" href="hyphenova.html">Read case study</a></div>
       </div>
       <!-- Screens peeking out of the corner -->
       <div class="card-media hyp-media" aria-hidden="true">
-        <div class="hyp-desk"><div class="hyp-bar"><i></i><i></i><i></i></div><img src="/img/hyphenova/desktop-matches.webp" alt="" /></div>
-        <div class="hyp-phone hp-back"><img src="/img/hyphenova/mobile-creator.png" alt="" /></div>
-        <div class="hyp-phone hp-front"><img src="/img/hyphenova/mobile-matches.png" alt="" /></div>
+        <div class="hyp-desk"><div class="hyp-bar"><i></i><i></i><i></i></div><img src="img/hyphenova/desktop-matches.webp" alt="" /></div>
+        <div class="hyp-phone hp-back"><img src="img/hyphenova/mobile-creator.png" alt="" /></div>
+        <div class="hyp-phone hp-front"><img src="img/hyphenova/mobile-matches.png" alt="" /></div>
       </div>
-    </a>
+    </article>
 
     <!-- FEATURED: Lehigh Gap Story -->
     <article class="card exp two-img">
       <div class="card-media">
         <!-- Gameplay preview: plays while you hover the card -->
-        <div class="gap-preview"><video src="/img/lehigh/lehigh-gap-preview.mp4" poster="/img/lehigh/lehigh-gap-preview.jpg" muted loop playsinline preload="metadata" aria-label="Lehigh Gap Story gameplay: looking around a 360° photosphere of the Lehigh River"></video></div>
-        <img src="/img/1gap.webp" alt="Lehigh Gap Story website screenshot" />
+        <div class="gap-preview"><video src="img/lehigh/lehigh-gap-preview.mp4" poster="img/lehigh/lehigh-gap-preview.jpg" muted loop playsinline preload="metadata" aria-label="Lehigh Gap Story gameplay: looking around a 360° photosphere of the Lehigh River"></video></div>
+        <img src="img/1gap.webp" alt="Lehigh Gap Story website screenshot" />
       </div>
       <div class="card-body">
         <h4>Lehigh Research: Immersive Virtual Reality</h4>
@@ -698,18 +700,47 @@
         <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" onerror="this.remove()" />Unity</span><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" onerror="this.remove()" />C#</span><span>Game Design</span><span>Animation</span></div>
         <div class="card-links">
           <a class="card-link" href="lehigh-rivr.html">View case study</a>
-          <a class="card-link" href="https://eli.lehigh.edu/lehigh-gap-story" target="_blank">Play it</a>
+          <a class="card-link card-over" href="https://eli.lehigh.edu/lehigh-gap-story" target="_blank">Play it</a>
 
         </div>
       </div>
     </article>
 
     <!-- PERSONAL PROJECTS -->
+    <h3 class="work-group">Personal</h3>
     <div class="proj-list">
 
+      <!-- Google Eco -->
+      <article class="card exp">
+        <div class="card-media"><img src="img/google-eco/google-eco-cover.webp" alt="Google Eco on two laptops: a project board with task cards, and a task open beside its Google Sheet" /></div>
+        <div class="card-body">
+          <h4>Google Eco</h4>
+          <ol class="role-steps">
+            <li><span class="rs-title">Project board concept for Google Workspace</span><span class="rs-date">Dec 2026</span></li>
+          </ol>
+          <p class="desc">What if Google made Jira? A project board where your Docs, Sheets and Slides live, so your tasks and files stay in one tab.</p>
+          <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span>Prototyping</span><span>Branding</span></div>
+          <div class="card-links"><a class="card-link" href="google-eco.html">Read case study</a></div>
+        </div>
+      </article>
+
+      <!-- CoAccess -->
+      <article class="card exp flip">
+        <div class="card-media ca-media"><img src="img/coaccess/coaccess-card.webp" alt="The CoAccess web app dashboard in a browser window, with the Figma plugin's scan results panel in front" /></div>
+        <div class="card-body">
+          <h4>CoAccess</h4>
+          <ol class="role-steps">
+            <li><span class="rs-title">Accessibility handoff tool for designers and developers</span><span class="rs-date">Dec 2026</span></li>
+          </ol>
+          <p class="desc">A Figma plugin and Jira-inspired web app for documenting, communicating and tracking accessibility issues, so fixes don't get lost between design and development.</p>
+          <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span>Prototyping</span><span>Accessibility</span></div>
+          <div class="card-links"><a class="card-link" href="coaccess.html">Read case study</a></div>
+        </div>
+      </article>
+
       <!-- After Hours -->
-      <a class="card exp flip" href="after-hours.html">
-        <div class="card-media"><img src="/img/after-hours/hero-mockup.webp" alt="After Hours app screens on three phones" /></div>
+      <article class="card exp">
+        <div class="card-media"><img src="img/after-hours/hero-mockup.webp" alt="After Hours app screens on three phones" /></div>
         <div class="card-body">
           <h4>After Hours</h4>
           <ol class="role-steps">
@@ -717,79 +748,31 @@
           </ol>
           <p class="desc">A pickup-ordering app for a campus that just lost its café: personas, low-fi to high-fi wireframes, drink customization, rewards, and subtle micro-interactions.</p>
           <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span>Prototyping</span><span>Branding</span></div>
-          <div class="card-links"><span class="card-link">Read case study</span></div>
+          <div class="card-links"><a class="card-link" href="after-hours.html">Read case study</a></div>
         </div>
-      </a>
+      </article>
 
       <!-- Buckled -->
-      <article class="card exp">
+      <article class="card exp flip">
         <div class="card-media">
-          <img src="/img/buckled/buckled-cover.jpg" alt="Buckled title art: two cars crashing in a burst of fire under hand-scrawled lettering" />
+          <img src="img/buckled/buckled-cover.jpg" alt="Buckled title art: two cars crashing in a burst of fire under hand-scrawled lettering" />
         </div>
         <div class="card-body">
           <h4>Buckled</h4>
           <ol class="role-steps">
-            <li><span class="rs-title">First-person horror game</span><span class="rs-date">Apr 2026</span></li>
+            <li><span class="rs-title">Psychological horror game</span><span class="rs-date">Apr 2026</span></li>
           </ol>
-          <p class="desc">A first-person horror game built in Unity with HDRP lighting and NavMesh-driven enemy AI.</p>
+          <p class="desc">A first-person psychological horror game inspired by Roblox horror games like The Mimic. I worked on the NavMesh enemy AI, world building, and game logic in Unity.</p>
           <div class="tools"><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" onerror="this.remove()" />Unity</span><span><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" onerror="this.remove()" />C#</span><span>HDRP</span></div>
           <!-- TODO: link the itch.io page once it's up -->
           <div class="card-links"><a class="card-link" href="buckled.html">Read case study</a></div>
         </div>
       </article>
-
     </div>
 
   </section>
 
-  <!-- SKILLS -->
-  <section class="block reveal" id="skills">
-    <div class="section-header"><h2>Skills &amp; <em>stack</em></h2><div class="section-line"></div></div>
-    <div class="skills">
-      <div class="skill-card"><h4 style="color:#a05a00">Design</h4><div class="pills">
-        <span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" loading="lazy" onerror="this.remove()" />Figma</span><span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/photoshop/photoshop-original.svg" alt="" loading="lazy" onerror="this.remove()" />Adobe Photoshop</span><span class="pill sp-orange"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/illustrator/illustrator-plain.svg" alt="" loading="lazy" onerror="this.remove()" />Adobe Illustrator</span></div></div>
-      <div class="skill-card"><h4 style="color:var(--pink-deep)">3D &amp; Game</h4><div class="pills">
-        <span class="pill sp-pink"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="" loading="lazy" onerror="this.remove()" />Blender</span><span class="pill sp-pink"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/unity/unity-original.svg" alt="" loading="lazy" onerror="this.remove()" />Unity</span></div></div>
-      <div class="skill-card"><h4 style="color:#2a6496">Web Development</h4><div class="pills">
-        <span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.remove()" />React</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vuejs/vuejs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Vue.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Next.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" onerror="this.remove()" />Node.js</span><span class="pill sp-blue"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" loading="lazy" onerror="this.remove()" />Express</span></div></div>
-      <div class="skill-card sk-wide"><h4 style="color:var(--lilac-dark)">Languages</h4><div class="pills">
-        <span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy" onerror="this.remove()" />Java</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy" onerror="this.remove()" />Python</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/c/c-original.svg" alt="" loading="lazy" onerror="this.remove()" />C</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy" onerror="this.remove()" />C++</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="" loading="lazy" onerror="this.remove()" />C#</span><span class="pill sp-lilac">SQL</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy" onerror="this.remove()" />HTML</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy" onerror="this.remove()" />CSS</span><span class="pill sp-lilac"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy" onerror="this.remove()" />JavaScript</span></div></div>
-      <div class="skill-card"><h4 style="color:var(--mint-dark)">Tools</h4><div class="pills">
-        <span class="pill sp-mint">Microsoft Office</span><span class="pill sp-mint"><img class="tool-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/google/google-original.svg" alt="" loading="lazy" onerror="this.remove()" />Google Workspace</span></div></div>
-    </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section class="block reveal" id="contact">
-    <div class="section-header"><h2>Let's <em>connect</em></h2><div class="section-line"></div></div>
-    <div class="contact">
-      <div class="contact-intro">
-        <p>i would love if you reached out to me about ui/ux, game design, or anything creative you've done in the past month! reach out via email or linkedin!</p>
-        <div class="links">
-          <a href="https://linkedin.com/in/chninau" target="_blank" class="link-card"><img src="/img/linkedin-pink.png" alt="" /><div><strong>LinkedIn</strong><small>Nina Chau</small></div></a>
-          <div class="link-card link-card-static"><img src="/img/email-pink.svg" alt="" /><div><strong>Email</strong><small>chninau@gmail.com</small></div></div>
-          <a href="https://github.com/chninau" target="_blank" class="link-card"><img src="/img/github-pink.png" alt="" /><div><strong>GitHub</strong><small>@chninau</small></div></a>
-        </div>
-      </div>
-      <form class="contact-form" action="https://formspree.io/f/mbdzpvop" method="POST">
-        <div class="contact-row">
-          <div class="contact-field"><label for="contact-name">Name</label><input type="text" id="contact-name" name="name" placeholder="your name" required /></div>
-          <div class="contact-field"><label for="contact-email">Email</label><input type="email" id="contact-email" name="email" placeholder="your@email.com" required /></div>
-        </div>
-        <div class="contact-field">
-          <label for="contact-message">Message</label>
-          <textarea id="contact-message" name="message" rows="5" placeholder="say anything!" maxlength="500" oninput="updateCount(this)" required></textarea>
-          <span class="char-count"><span id="char-num">0</span> / 500</span>
-        </div>
-        <div class="contact-foot">
-          <img src="img/cat-star.png" alt="" class="contact-cat contact-cat-star" aria-hidden="true" />
-          <div class="contact-send">
-            <button type="submit" class="btn btn-solid">Send message</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </section>
 
   </main>
   <footer>
@@ -841,7 +824,7 @@
   // Fade sections in as they scroll into view
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Cursor-reactive blobs
